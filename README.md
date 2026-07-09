@@ -16,6 +16,7 @@ Check HTTP and HTTPS ports.
 Inspect webpage content for predefined sensitive keywords.
 Classify website exposure based on detected content.
 Generate structured reports and logs.
+
 ⚙️ Technologies Used
 Bash Shell Scripting
 Linux Operating System
@@ -26,6 +27,7 @@ grep
 wc
 timeout
 /dev/tcp
+
 🛠️ Project Workflow
 User Input
      │
@@ -55,6 +57,7 @@ Risk Classification
      │
      ▼
 Generate Report & Logs
+
 📂 Project Structure
 WebsiteHealthMonitor/
 │
@@ -64,6 +67,7 @@ WebsiteHealthMonitor/
 ├── logs/
 │   └── website.log
 └── README.md
+
 ▶️ How to Run
 1. Give execution permission
 chmod +x website_monitor.sh
@@ -204,6 +208,7 @@ Log Management
 Automation
 Basic SOC-style Analysis
 Report Generation
+
 🚀 Future Enhancements
 Email notifications
 Slack/Discord alerts
