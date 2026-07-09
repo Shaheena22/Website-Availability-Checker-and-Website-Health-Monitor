@@ -184,6 +184,7 @@ HTTP Classification	Classification based on the response code
 Response Time	Time taken by the server to respond
 Keyword Matches	Number of predefined keywords detected
 Risk Level	Estimated exposure classification
+
 📁 Generated Files
 Report
 reports/report.txt
@@ -211,6 +212,7 @@ Basic SOC-style Analysis
 Report Generation
 
 🚀 Future Enhancements
+
 Email notifications
 Slack/Discord alerts
 SSL certificate expiry checks
