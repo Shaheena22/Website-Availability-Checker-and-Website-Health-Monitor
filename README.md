@@ -1,228 +1,387 @@
-🌐 Website Health Monitoring & Risk Classification System
+# 🌐 Website Health Monitoring System
 
-📌 Overview
+> A Linux Bash-based website monitoring and exposure classification tool that validates network reachability, detects active web services, analyzes HTTP responses, inspects webpage content, and classifies security exposure using rule-based decision logic.
 
-The Website Health Monitoring & Risk Classification System is a Bash scripting project that automates the process of analyzing a website's health and availability. It performs multiple network and web service checks to determine whether a target website is reachable, responsive, and potentially exposing sensitive information.
+![Bash](https://img.shields.io/badge/Bash-Scripting-green?style=for-the-badge&logo=gnubash)
+![Linux](https://img.shields.io/badge/Linux-Ubuntu%20%7C%20Kali-blue?style=for-the-badge&logo=linux)
+![HTTP](https://img.shields.io/badge/HTTP-Monitoring-orange?style=for-the-badge)
+![Cybersecurity](https://img.shields.io/badge/Cybersecurity-SOC-red?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
 
-This project simulates a simplified SOC (Security Operations Center) workflow by validating a target, checking network connectivity, analyzing HTTP responses, and classifying the website's risk level.
+---
 
-🎯 Objectives
-Validate user input.
-Verify DNS resolution.
-Check network reachability.
-Detect web service availability.
-Analyze HTTP response codes.
-Measure response time.
-Check HTTP and HTTPS ports.
-Inspect webpage content for predefined sensitive keywords.
-Classify website exposure based on detected content.
-Generate structured reports and logs.
+# 📌 Overview
 
-⚙️ Technologies Used
-Bash Shell Scripting
-Linux Operating System
-ping
-host
-curl
-grep
-wc
-timeout
-/dev/tcp
+The **Website Health Monitoring System** is a lightweight Bash automation tool designed to perform basic website health monitoring and security exposure assessment.
 
-🛠️ Project Workflow
-User Input
-     │
-     ▼
-Input Validation
-     │
-     ▼
-DNS Resolution
-     │
-     ▼
-Reachability Test (Ping)
-     │
-     ▼
-Port 80 & 443 Verification
-     │
-     ▼
-HTTP Response Check
-     │
-     ▼
-Response Time Measurement
-     │
-     ▼
-Content Inspection
-     │
-     ▼
-Risk Classification
-     │
-     ▼
-Generate Report & Logs
+The script accepts a domain name or IP address as input and follows a structured decision-making workflow to determine:
 
-📂 Project Structure
-WebsiteHealthMonitor/
+- Network reachability
+- Active web service availability
+- HTTP response classification
+- Content inspection
+- Website exposure level
+- Structured monitoring report
+
+This project demonstrates practical Linux scripting, networking concepts, HTTP analysis, shell automation, and cybersecurity fundamentals.
+
+---
+
+# 🎯 Features
+
+✅ Target Validation
+
+✅ Network Reachability Testing (ICMP)
+
+✅ HTTP/HTTPS Detection
+
+✅ HTTP Response Code Classification
+
+✅ Webpage Content Inspection
+
+✅ Keyword-Based Risk Detection
+
+✅ Rule-Based Exposure Classification
+
+✅ Structured Terminal Reports
+
+✅ Lightweight Linux Automation
+
+---
+
+# 🛠 Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Bash | Shell Automation |
+| Linux | Execution Environment |
+| curl | HTTP Request Handling |
+| ping | Network Reachability |
+| grep | Keyword Detection |
+| wc | Match Counting |
+| HTTP/HTTPS | Web Service Analysis |
+
+---
+
+# 📂 Project Structure
+
+```
+Website-Health-Monitoring-System/
 │
-├── website_monitor.sh
-├── reports/
-│   └── report.txt
-├── logs/
-│   └── website.log
-└── README.md
+├── monitor.sh
+├── README.md
+├── screenshots/
+│   ├── input.png
+│   ├── output.png
+│   └── workflow.png
+└── docs/
+    └── Project_Report.pdf
+```
 
-▶️ How to Run
-1. Give execution permission
-chmod +x website_monitor.sh
-2. Execute the script
-./website_monitor.sh google.com
+---
 
-or
+# ⚙️ Workflow
 
-bash website_monitor.sh google.com
-🔎 How It Works
-Step 1 – Input Validation
+```text
+                User Input
+                     │
+                     ▼
+            Input Validation
+                     │
+                     ▼
+         Network Reachability Test
+                     │
+         ┌───────────┴───────────┐
+         │                       │
+     Unreachable            Reachable
+         │                       │
+         ▼                       ▼
+  Inactive Target      HTTP Service Detection
+                                 │
+                  ┌──────────────┴──────────────┐
+                  │                             │
+            No HTTP Service               HTTP Active
+                  │                             │
+                  ▼                             ▼
+            Non-Web Host           HTTP Response Analysis
+                                              │
+                                              ▼
+                                   Content Inspection
+                                              │
+                                              ▼
+                                   Exposure Classification
+                                              │
+                                              ▼
+                                  Structured Monitoring Report
+```
 
-The script accepts one positional argument.
+---
 
-Example:
+# 🚀 Installation
 
-./website_monitor.sh google.com
+Clone the repository
 
-If no target is provided, the script exits with an error message.
+```bash
+git clone https://github.com/yourusername/Website-Health-Monitoring-System.git
+```
 
-Step 2 – DNS Resolution
+Navigate into the project
 
-The host command verifies whether the domain can be resolved.
+```bash
+cd Website-Health-Monitoring-System
+```
 
-Example:
+Give execution permission
 
-host google.com
+```bash
+chmod +x monitor.sh
+```
 
-If DNS resolution fails, the target is classified as Invalid Target.
+Run
 
-Step 3 – Reachability Check
+```bash
+./monitor.sh google.com
+```
 
-The ping command verifies whether the target is reachable.
+---
 
-If the target does not respond, it is classified as an Inactive Target, and the script stops.
+# 💻 Usage
 
-Step 4 – Port Verification
+Scan a website
 
-The script checks:
+```bash
+./monitor.sh google.com
+```
 
-Port 80 (HTTP)
-Port 443 (HTTPS)
+Scan an IP
 
-using Bash's /dev/tcp feature.
+```bash
+./monitor.sh 192.168.1.20
+```
 
-Step 5 – HTTP Response Analysis
+---
 
-The script retrieves the HTTP response code using curl.
+# 🔍 Monitoring Process
 
-Examples:
+## 1️⃣ Input Validation
 
-Status Code	Meaning
-200	Website is healthy
-301	Permanent Redirect
-302	Temporary Redirect
-403	Access Forbidden
-404	Page Not Found
-500	Internal Server Error
-Step 6 – Response Time
+Checks whether the target has been supplied.
 
-The script measures the time taken for the web server to respond.
+Example
 
-Lower response times generally indicate better performance.
+```
+./monitor.sh
+```
 
-Step 7 – Content Inspection
+Output
 
-The webpage content is scanned for predefined keywords such as:
+```
+No target specified.
+```
 
-password
-admin
-login
-secret
-confidential
-token
-apikey
+---
 
-The number of matches is counted to estimate potential exposure.
+## 2️⃣ Reachability Test
 
-Step 8 – Risk Classification
+Uses
 
-The project classifies websites into three categories:
+```bash
+ping
+```
 
-Keyword Matches	Classification
-0	Public Content
-1–9	Moderate Exposure
-10 or more	High Exposure
-📄 Sample Output
-==========================================
+to verify network connectivity.
+
+Possible Results
+
+- Reachable
+- Unreachable
+
+---
+
+## 3️⃣ Web Service Detection
+
+Uses
+
+```bash
+curl
+```
+
+to determine whether HTTP or HTTPS services are active.
+
+Possible Results
+
+- Active Website
+- Non-Web Host
+
+---
+
+## 4️⃣ HTTP Response Classification
+
+| Status Code | Classification |
+|-------------|----------------|
+| 200 | Website Active |
+| 301 | Permanent Redirect |
+| 302 | Temporary Redirect |
+| Others | Unexpected Response |
+
+---
+
+## 5️⃣ Content Inspection
+
+When HTTP Status = **200**
+
+The webpage source is downloaded using
+
+```bash
+curl
+```
+
+Sensitive keywords are detected using
+
+```bash
+grep
+```
+
+Example keywords
+
+- login
+- admin
+- password
+- portal
+- dashboard
+- confidential
+
+---
+
+## 6️⃣ Exposure Classification
+
+| Keyword Matches | Risk Level |
+|----------------|------------|
+| 0 | Public Website |
+| 1–10 | Moderate Exposure |
+| >10 | High Exposure Risk |
+
+---
+
+# 📊 Sample Output
+
+```text
+=======================================
+
 Website Health Monitoring Report
-==========================================
+
+=======================================
 
 Target              : google.com
-DNS                 : Resolved
-Reachable           : YES
-Port 80             : OPEN
-Port 443            : OPEN
-HTTP Status         : 200
-HTTP Classification : Healthy Web Service
-Response Time       : 0.132s
-Keyword Matches     : 1
-Risk Level          : Moderate Exposure
 
-Monitoring Completed.
-📖 Understanding the Output
-Field	Description
-Target	Website provided by the user
-DNS	Indicates whether the domain resolves successfully
-Reachable	Shows if the host responds to network requests
-Port 80	Indicates whether HTTP service is available
-Port 443	Indicates whether HTTPS service is available
-HTTP Status	Server response code
-HTTP Classification	Classification based on the response code
-Response Time	Time taken by the server to respond
-Keyword Matches	Number of predefined keywords detected
-Risk Level	Estimated exposure classification
+Reachability        : Reachable
 
-📁 Generated Files
-Report
-reports/report.txt
+Web Service         : Active
 
-Contains the detailed monitoring report.
+HTTP Response Code  : 200 OK
 
-Log
-logs/website.log
+Keyword Matches     : 2
 
-Stores historical monitoring information with timestamps.
+Risk Classification : Moderate Exposure
 
-🎯 Learning Outcomes
+Status              : Monitoring Completed
 
-Through this project, I gained practical experience with:
+=======================================
+```
 
-Bash Scripting
-Linux Command-Line Utilities
-Network Monitoring
-HTTP Status Analysis
-DNS Resolution
-Port Scanning using Bash
-Log Management
-Automation
-Basic SOC-style Analysis
-Report Generation
+---
 
-🚀 Future Enhancements
+# 🧠 Decision Logic
 
-Email notifications
-Slack/Discord alerts
-SSL certificate expiry checks
-Cron job automation
-CSV/JSON report export
-Multi-website monitoring
-Dashboard visualization
-Email/SMS alerts
-LinkedIn Post
+```
+Input Available?
 
-🚀 Excited to share my latest project: Website Health Monitoring & Risk Classification System using Bash!
+      │
 
-I recently developed a Linux-based automation project that monitors the health of a website and performs a basic security-oriented assessment using Bash scripting and standard Linux utilities.
+      ▼
+
+Ping Successful?
+
+      │
+
+      ▼
+
+HTTP Available?
+
+      │
+
+      ▼
+
+HTTP 200?
+
+      │
+
+      ▼
+
+Inspect Content
+
+      │
+
+      ▼
+
+Count Keywords
+
+      │
+
+      ▼
+
+Classify Risk
+
+      │
+
+      ▼
+
+Generate Report
+```
+
+---
+
+# 📋 Commands Used
+
+| Command | Description |
+|----------|-------------|
+| ping | Network connectivity |
+| curl | HTTP requests |
+| grep | Keyword search |
+| wc | Count matches |
+| echo | Terminal output |
+| if | Decision making |
+| elif | Multiple conditions |
+| exit | Program termination |
+
+---
+
+# 📈 Skills Demonstrated
+
+- Linux Administration
+- Bash Scripting
+- Shell Automation
+- HTTP Protocol Analysis
+- Network Troubleshooting
+- Cybersecurity Fundamentals
+- Web Monitoring
+- Conditional Programming
+- Text Processing
+- Risk Classification
+
+---
+
+# 🎓 Learning Outcomes
+
+This project strengthened practical knowledge in:
+
+- Bash Scripting
+- Linux Networking
+- ICMP Protocol
+- HTTP/HTTPS Communication
+- Conditional Decision Logic
+- Shell Automation
+- Website Monitoring
+- Basic Security Assessment
+
+---
